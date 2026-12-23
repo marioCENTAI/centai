@@ -2,25 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-68HHSNGHF1"></script>
+<!-- Google Analytics loads only after the visitor accepts cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-68HHSNGHF1');
+  function loadAnalytics() {
+    if (window.analyticsLoaded) return;
+    window.analyticsLoaded = true;
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-68HHSNGHF1';
+    document.head.appendChild(tag);
+    gtag('js', new Date());
+    gtag('config', 'G-68HHSNGHF1');
+  }
+  try { if (localStorage.getItem('cookieConsent') === 'accepted') loadAnalytics(); } catch (e) {}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CentAI — Your AI Finance Advisor</title>
-<meta name="description" content="CentAI is an AI-powered personal finance advisor available 24/7. Get instant expert guidance on budgets, investments, business financials and more. Free to start.">
-<meta name="keywords" content="AI finance advisor, personal finance, investment guidance, budget planner, business financials, financial advice">
-<meta property="og:title" content="CentAI — Your AI Finance Advisor">
-<meta property="og:description" content="Expert financial advice without the €300/hour fee. Budgets, investments, business financials — available 24/7.">
-<meta property="og:url" content="https://centai.org">
+<title>CentAI — AI help with budgets, saving and investing basics</title>
+<link rel="canonical" href="https://www.centai.org/">
+<meta name="description" content="CentAI is an AI finance assistant. Ask about budgeting, saving, investing basics and small business numbers in your own language. Free to start.">
+<meta name="keywords" content="AI finance assistant, personal finance, budget planner, saving, investing basics, business finances">
+<meta property="og:title" content="CentAI — AI help with your money questions">
+<meta property="og:description" content="Plain answers about budgets, saving, investing basics and business numbers, day or night.">
+<meta property="og:url" content="https://www.centai.org/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CentAI — Your AI Finance Advisor">
-<meta name="twitter:description" content="Expert financial advice without the €300/hour fee. Free to start.">
+<meta name="twitter:title" content="CentAI — AI help with your money questions">
+<meta name="twitter:description" content="Plain answers to your money questions. Free to start.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -149,6 +158,10 @@
   .msg { display: flex; gap: 8px; animation: fadeUp 0.2s ease; }
   .msg.user { flex-direction: row-reverse; }
   .bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.65; background: var(--cream); border: 1px solid var(--border); color: var(--ink); }
+  .bubble ul, .bubble ol { margin: 6px 0; padding-left: 22px; }
+  .bubble .md-h { font-weight: 500; margin: 10px 0 4px; }
+  .bubble .md-gap { height: 8px; }
+  .bubble code { font-size: 13px; }
   .msg.user .bubble { background: var(--green); color: #fff; border-color: var(--green); }
   .av { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-size: 13px; font-weight: 500; }
   .av.ai { background: var(--green); color: #fff; }
@@ -187,8 +200,8 @@
 <body>
 
 <!-- COOKIE BANNER -->
-<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:rgba(255,255,255,0.85);padding:16px 5vw;z-index:500;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-  <p style="font-size:13px;margin:0;font-weight:300;">We use cookies to improve your experience. By using CentAI you agree to our <a href="/privacy" style="color:var(--green-light);">Privacy Policy</a>.</p>
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:rgba(255,255,255,0.85);padding:16px 5vw;z-index:500;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+  <p style="font-size:13px;margin:0;font-weight:300;">We use cookies to keep you signed in. Analytics cookies are used only if you accept. See our <a href="/privacy.html" style="color:var(--green-light);">Privacy Policy</a>.</p>
   <div style="display:flex;gap:8px;">
     <button onclick="acceptCookies()" style="background:var(--green);color:#fff;border:none;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:DM Sans,sans-serif;">Accept</button>
     <button onclick="declineCookies()" style="background:transparent;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.2);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-family:DM Sans,sans-serif;">Decline</button>
@@ -207,9 +220,9 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
-  <div class="hero-badge">AI-Powered Finance Advisor</div>
-  <h1>Expert financial advice,<br><em>without the €300/hour</em> fee.</h1>
-  <p class="hero-sub">CentAI gives individuals and businesses instant access to professional-grade financial guidance — budgets, investments, cash flow, and more. Available 24/7, free to start.</p>
+  <div class="hero-badge">AI Finance Assistant</div>
+  <h1>Your money questions,<br><em>answered in plain words.</em></h1>
+  <p class="hero-sub">CentAI is an AI assistant that helps you understand budgets, saving, investing basics and business numbers. Ask at any time, in your own language. It gives general information and is not a licensed financial advisor.</p>
   <div class="hero-btns">
     <a href="#app-section" class="btn-primary" onclick="setTimeout(()=>{tryWithoutSignup&&tryWithoutSignup()},500)">Try free — no signup needed →</a>
     <a href="#how-it-works" class="btn-ghost">How it works</a>
@@ -217,8 +230,7 @@
   <div class="hero-stats">
     <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Always available</div></div>
     <div class="stat"><div class="stat-num">€0</div><div class="stat-label">to get started</div></div>
-    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Languages supported</div></div>
-    <div class="stat"><div class="stat-num">€300</div><div class="stat-label">saved per advisor hour</div></div>
+    <div class="stat"><div class="stat-num">20</div><div class="stat-label">free questions a month</div></div>
   </div>
 </section>
 
@@ -231,19 +243,11 @@
     </div>
     <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);">
       <span style="font-size:20px;">🤖</span>
-      <span>Powered by Claude AI — trusted by millions</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);">
-      <span style="font-size:20px;">🌍</span>
-      <span>Used in 10+ countries</span>
+      <span>Powered by Claude AI</span>
     </div>
     <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);">
       <span style="font-size:20px;">⭐</span>
-      <span>Featured on Product Hunt</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);">
-      <span style="font-size:20px;">💳</span>
-      <span>Payments secured by Stripe</span>
+      <span><a href="https://www.producthunt.com/products/centai" target="_blank" rel="noopener" style="color:inherit;">See us on Product Hunt</a></span>
     </div>
   </div>
 </section>
@@ -251,7 +255,7 @@
 <!-- FEATURES -->
 <section id="features">
   <div class="section-label">What CentAI does</div>
-  <div class="section-title">One advisor for every financial question you have.</div>
+  <div class="section-title">One assistant for your everyday money questions.</div>
   <div class="features-grid">
     <div class="feature-card">
       <div class="feature-icon">💰</div>
@@ -260,13 +264,13 @@
     </div>
     <div class="feature-card">
       <div class="feature-icon">📈</div>
-      <h3>Investment Guidance</h3>
-      <p>Compare ETFs, understand stocks, plan a portfolio — with plain-English explanations that cut through financial jargon.</p>
+      <h3>Investing Basics</h3>
+      <p>Understand ETFs, stocks, risk and fees, with plain explanations that cut through the jargon.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🏢</div>
       <h3>Business Financials</h3>
-      <p>Analyze cash flow, calculate break-even points, track KPIs. Get CFO-level insight without a CFO's salary.</p>
+      <p>Analyze cash flow, calculate break-even points, and understand which numbers to track.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🧮</div>
@@ -276,7 +280,7 @@
     <div class="feature-card">
       <div class="feature-icon">📊</div>
       <h3>Data Analysis</h3>
-      <p>Upload a spreadsheet or paste a table of transactions. CentAI spots trends, flags anomalies, and gives you actionable takeaways.</p>
+      <p>Upload a CSV file or paste a table of transactions. CentAI spots trends, flags anomalies, and gives you actionable takeaways.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🎯</div>
@@ -285,7 +289,7 @@
     </div>
     <div class="feature-card">
       <div class="feature-icon">🌍</div>
-      <h3>50+ Languages</h3>
+      <h3>Your Language</h3>
       <p>Ask your questions in any language — Spanish, Greek, Arabic, French, Portuguese and more. CentAI automatically detects your language and responds accordingly.</p>
     </div>
   </div>
@@ -295,23 +299,23 @@
 <section id="how-it-works" style="padding: 100px 5vw; background: var(--white);">
   <div style="text-align:center; margin-bottom: 56px;">
     <div class="section-label" style="text-align:center;">How it works</div>
-    <div class="section-title" style="max-width:100%; text-align:center; margin-bottom:0;">Get expert financial answers in 3 simple steps.</div>
+    <div class="section-title" style="max-width:100%; text-align:center; margin-bottom:0;">Get answers in 3 simple steps.</div>
   </div>
   <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:32px; max-width:900px; margin:0 auto;">
     <div style="text-align:center; padding:32px 24px;">
       <div style="width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-family:'DM Serif Display',serif;font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">1</div>
       <h3 style="font-size:18px;font-weight:500;color:var(--ink);margin-bottom:12px;">Create your free account</h3>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;font-weight:300;">Sign up in 30 seconds. No credit card required. Choose the free plan to get started instantly.</p>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;font-weight:300;">Sign up with your email. No credit card required.</p>
     </div>
     <div style="text-align:center; padding:32px 24px;">
       <div style="width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-family:'DM Serif Display',serif;font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">2</div>
       <h3 style="font-size:18px;font-weight:500;color:var(--ink);margin-bottom:12px;">Ask any finance question</h3>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;font-weight:300;">Type your question or upload your financial data. CentAI searches live market data and gives you expert, personalised answers.</p>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;font-weight:300;">Type your question or upload your financial data. CentAI can search the web when a question needs recent numbers.</p>
     </div>
     <div style="text-align:center; padding:32px 24px;">
       <div style="width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-family:'DM Serif Display',serif;font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">3</div>
-      <h3 style="font-size:18px;font-weight:500;color:var(--ink);margin-bottom:12px;">Get actionable guidance</h3>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;font-weight:300;">Receive clear, specific advice with numbers and examples. CentAI remembers your conversations so every session builds on the last.</p>
+      <h3 style="font-size:18px;font-weight:500;color:var(--ink);margin-bottom:12px;">Get a clear answer</h3>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;font-weight:300;">Receive a clear explanation with numbers and examples. CentAI remembers your conversations so every session builds on the last.</p>
     </div>
   </div>
   <div style="text-align:center;margin-top:48px;">
@@ -323,47 +327,20 @@
 <section id="pricing">
   <div style="text-align:center; margin-bottom: 56px;">
     <div class="section-label" style="text-align:center;">Pricing</div>
-    <div class="section-title" style="max-width:100%; text-align:center; margin-bottom:0;">Simple plans. No surprises.</div>
+    <div class="section-title" style="max-width:100%; text-align:center; margin-bottom:0;">Free to use.</div>
   </div>
-  <div class="pricing-grid">
+  <div class="pricing-grid" style="max-width:380px;">
     <div class="pricing-card">
       <div class="plan-name">Starter</div>
       <div class="plan-price">€0</div>
-      <div class="plan-period">free forever</div>
+      <div class="plan-period">no credit card needed</div>
       <ul class="plan-features">
         <li>20 questions per month</li>
         <li>Budget & spending analysis</li>
-        <li>Basic financial Q&A</li>
-        <li>Paste data for instant analysis</li>
+        <li>CSV upload or pasted data</li>
+        <li>Saved conversations</li>
       </ul>
       <button class="plan-btn" onclick="document.getElementById('app-section').scrollIntoView({behavior:'smooth'})">Get started free</button>
-    </div>
-    <div class="pricing-card featured">
-      <div class="plan-badge">Most popular</div>
-      <div class="plan-name">Pro</div>
-      <div class="plan-price">€14.99</div>
-      <div class="plan-period">per month</div>
-      <ul class="plan-features">
-        <li>Unlimited CentAI questions</li>
-        <li>All financial topics</li>
-        <li>Priority responses</li>
-        <li>CSV & spreadsheet upload</li>
-        <li>Save & revisit conversations</li>
-      </ul>
-      <a class="plan-btn" href="https://buy.stripe.com/fZu9AU3ml2xJdPM6ts7EQ02" target="_blank">Start Pro — €14.99/mo</a>
-    </div>
-    <div class="pricing-card">
-      <div class="plan-name">Elite</div>
-      <div class="plan-price">€39.99</div>
-      <div class="plan-period">per month</div>
-      <ul class="plan-features">
-        <li>Everything in Pro</li>
-        <li>5 team seats included</li>
-        <li>Business KPIs & P&L analysis</li>
-        <li>White-label option</li>
-        <li>Priority email support</li>
-      </ul>
-      <a class="plan-btn" href="https://buy.stripe.com/3cIdRabSRgozdPM9FE7EQ03" target="_blank">Start Elite</a>
     </div>
   </div>
 </section>
@@ -373,7 +350,7 @@
   <div class="app-intro">
     <div class="section-label">Try it now</div>
     <div class="section-title" style="margin-bottom: 12px;">Sign up and ask your first question.</div>
-    <p style="font-size:15px; color:var(--ink-muted); font-weight:300; line-height:1.7;">Create a free account to start chatting with CentAI. No credit card required for the Starter plan.</p>
+    <p style="font-size:15px; color:var(--ink-muted); font-weight:300; line-height:1.7;">Create a free account to start chatting with CentAI. No credit card required.</p>
   </div>
   <div class="app-wrapper">
     <div class="app-bar">
@@ -386,7 +363,7 @@
     <!-- PAYWALL -->
     <div id="paywall-screen">
       <h2>Create your free account</h2>
-      <p>Choose your plan, then sign up to start chatting.</p>
+      <p>Sign up to start chatting.</p>
       <div style="margin-bottom:20px;">
         <button onclick="tryWithoutSignup()" style="background:var(--green-pale);color:var(--green);border:1px solid var(--border-strong);padding:10px 24px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;font-family:DM Sans,sans-serif;width:100%;">👀 Try 2 questions first — no signup needed</button>
         <p style="font-size:11px;color:var(--ink-faint);margin-top:6px;text-align:center;">No account required · See how good CentAI is</p>
@@ -395,12 +372,6 @@
         <div style="flex:1;height:1px;background:var(--border);"></div>
         <span style="font-size:12px;color:var(--ink-faint);">or sign up for full access</span>
         <div style="flex:1;height:1px;background:var(--border);"></div>
-      </div>
-      <div class="plan-pill-label">Select plan:</div>
-      <div class="plan-pills">
-        <button class="plan-pill active" onclick="setPlan(this,'free')">Free</button>
-        <button class="plan-pill" onclick="setPlan(this,'pro')">Pro — €14.99/mo</button>
-        <button class="plan-pill" onclick="setPlan(this,'elite')">Elite — €39.99/mo</button>
       </div>
       <div class="auth-tabs">
         <button class="auth-tab active" onclick="switchTab(this,'signup')">Sign up</button>
@@ -412,7 +383,7 @@
         <input type="email" id="email-field" placeholder="Email address" />
         <input type="password" id="pass-field" placeholder="Password (min 6 chars)" />
         <button class="auth-submit" id="auth-submit-btn">Create free account →</button>
-        <p style="font-size:12px; color:var(--ink-faint); text-align:center; margin-top:4px;">By signing up you agree to our Terms of Service.</p>
+        <p style="font-size:12px; color:var(--ink-faint); text-align:center; margin-top:4px;">By signing up you agree to our <a href="/terms.html" style="color:var(--green);">Terms of Service</a>.</p>
       </div>
     </div>
 
@@ -434,7 +405,7 @@
       </div>
       <div id="messages"></div>
       <div id="input-row">
-        <label id="file-btn" title="Upload CSV or file" style="width:36px;height:38px;border-radius:10px;background:var(--green-pale);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:16px;">📎<input type="file" id="file-input" accept=".csv,.txt,.xlsx,.xls,.pdf" style="display:none" onchange="handleFile(this)"></label>
+        <label id="file-btn" title="Upload CSV or file" style="width:36px;height:38px;border-radius:10px;background:var(--green-pale);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:16px;">📎<input type="file" id="file-input" accept=".csv,.txt" style="display:none" onchange="handleFile(this)"></label>
         <textarea id="msg-input" placeholder="Ask anything… or upload a file 📎" rows="1"></textarea>
         <button id="send-btn" onclick="sendMessage()">↑</button>
       </div>
@@ -472,8 +443,8 @@
     <div style="flex:1;min-width:260px;">
       <div class="section-label">About</div>
       <h2 style="font-family:DM Serif Display,serif;font-size:clamp(24px,3vw,36px);color:var(--ink);line-height:1.2;margin-bottom:16px;">Built by a real person,<br>for real people.</h2>
-      <p style="font-size:15px;color:var(--ink-muted);line-height:1.75;font-weight:300;margin-bottom:16px;">Hi, I'm Mario — based in Limassol, Cyprus. I built CentAI because quality financial advice has always been out of reach for most people. A one-hour session with a financial advisor costs €200-300, and most people never get the guidance they need.</p>
-      <p style="font-size:15px;color:var(--ink-muted);line-height:1.75;font-weight:300;">CentAI changes that — giving everyone access to expert-level financial guidance, 24/7, in their own language, at a fraction of the cost.</p>
+      <p style="font-size:15px;color:var(--ink-muted);line-height:1.75;font-weight:300;margin-bottom:16px;">Hi, I'm Mario — based in Limassol, Cyprus. I built CentAI because money can be confusing, and many people have nobody to ask.</p>
+      <p style="font-size:15px;color:var(--ink-muted);line-height:1.75;font-weight:300;">CentAI explains it in plain words, at any time and in your own language. For big decisions, please also talk to a licensed professional.</p>
       <p style="font-size:14px;color:var(--ink-faint);margin-top:16px;">Questions? <a href="mailto:mroussis@icloud.com" style="color:var(--green);">mroussis@icloud.com</a></p>
     </div>
     <div style="flex-shrink:0;text-align:center;">
@@ -484,32 +455,6 @@
     </div>
   </div>
 </section>
-
-<!-- TESTIMONIALS -->
-<section style="padding:100px 5vw;background:var(--cream);">
-  <div style="text-align:center;margin-bottom:56px;">
-    <div class="section-label" style="text-align:center;">What people say</div>
-    <div class="section-title" style="max-width:100%;text-align:center;margin-bottom:0;">Real feedback from real users.</div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:900px;margin:0 auto;">
-    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;">
-      <div style="color:var(--green);font-size:18px;margin-bottom:12px;">★★★★★</div>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-bottom:16px;font-weight:300;">"I asked CentAI to analyse my monthly spending and it gave me a breakdown I never had before. Saved me hours with my accountant."</p>
-      <div style="font-size:13px;font-weight:500;color:var(--ink);">— Small business owner, Cyprus</div>
-    </div>
-    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;">
-      <div style="color:var(--green);font-size:18px;margin-bottom:12px;">★★★★★</div>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-bottom:16px;font-weight:300;">"Finally an AI tool that actually understands finance. Asked about ETF allocation and got a better answer than my broker gave me."</p>
-      <div style="font-size:13px;font-weight:500;color:var(--ink);">— Investor, Greece</div>
-    </div>
-    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;">
-      <div style="color:var(--green);font-size:18px;margin-bottom:12px;">★★★★★</div>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-bottom:16px;font-weight:300;">"¡Increíble! Responds in Spanish perfectly. I use it every week to track my budget and plan investments."</p>
-      <div style="font-size:13px;font-weight:500;color:var(--ink);">— Freelancer, Colombia</div>
-    </div>
-  </div>
-</section>
-
 
 <!-- FAQ -->
 <section id="faq" style="padding:100px 5vw; background:var(--white);">
@@ -524,15 +469,15 @@
     </details>
     <details style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;">
       <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;">How accurate is the financial data?</summary>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-top:12px;font-weight:300;">CentAI uses real-time web search to pull the latest market data, stock prices, and financial news. General financial guidance is based on widely accepted principles and best practices.</p>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-top:12px;font-weight:300;">CentAI can search the web for recent numbers, but it can still make mistakes. Check important figures with the original source before you act on them.</p>
     </details>
     <details style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;">
       <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;">Is my financial data safe?</summary>
       <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-top:12px;font-weight:300;">Yes. Your conversations are stored securely using Supabase, a trusted database platform. We never sell your data to third parties. You can delete your conversation history at any time.</p>
     </details>
     <details style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;">
-      <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;">What is the difference between the plans?</summary>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-top:12px;font-weight:300;">The Free plan gives you 20 questions per month to explore CentAI at no cost — no credit card required. Pro (€14.99/mo) gives you unlimited questions, file uploads, and conversation memory. Elite (€39.99/mo) adds team seats, business KPI analysis, and priority support.</p>
+      <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;">How much does CentAI cost?</summary>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-top:12px;font-weight:300;">CentAI is free: 20 questions a month with an account, and no credit card is needed. Paid plans are not on sale right now. If you already pay for a plan, email <a href="mailto:mroussis@icloud.com" style="color:var(--green);">mroussis@icloud.com</a>.</p>
     </details>
     <details style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;">
       <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;">Can I use CentAI on my phone?</summary>
@@ -540,7 +485,7 @@
     </details>
     <details style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;">
       <summary style="font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;">Can businesses use CentAI?</summary>
-      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-top:12px;font-weight:300;">Absolutely. CentAI is built for both individuals and businesses. It can analyse cash flow, calculate break-even points, track KPIs, and provide CFO-level insight at a fraction of the cost. We also offer white-label licensing for businesses who want to offer CentAI under their own brand.</p>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin-top:12px;font-weight:300;">Absolutely. CentAI is built for both individuals and businesses. It can help you look at cash flow, work out a break-even point and understand your key numbers.</p>
     </details>
   </div>
 </section>
@@ -549,12 +494,10 @@
 <div id="upgrade-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center;">
   <div style="background:var(--white);border-radius:var(--radius-lg);padding:40px 36px;max-width:440px;width:90%;text-align:center;position:relative;">
     <div style="font-size:48px;margin-bottom:16px;">🔒</div>
-    <h3 style="font-family:DM Serif Display,serif;font-size:24px;color:var(--ink);margin-bottom:12px;">You've used all 20 free questions</h3>
-    <p style="font-size:14px;color:var(--ink-muted);margin-bottom:28px;font-weight:300;line-height:1.7;">Upgrade to Pro for unlimited questions, file uploads, and conversation memory. Cancel anytime.</p>
+    <h3 style="font-family:DM Serif Display,serif;font-size:24px;color:var(--ink);margin-bottom:12px;">You've used your free questions</h3>
+    <p style="font-size:14px;color:var(--ink-muted);margin-bottom:28px;font-weight:300;line-height:1.7;">You get more on the 1st of next month. Until then, you can still read your saved conversation.</p>
     <div style="display:flex;flex-direction:column;gap:12px;">
-      <a href="https://buy.stripe.com/fZu9AU3ml2xJdPM6ts7EQ02" target="_blank" style="display:block;background:var(--green);color:#fff;padding:14px;border-radius:10px;font-size:16px;font-weight:500;text-decoration:none;">Upgrade to Pro — €14.99/month</a>
-      <a href="https://buy.stripe.com/3cIdRabSRgozdPM9FE7EQ03" target="_blank" style="display:block;background:transparent;color:var(--green);padding:14px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--green);">Upgrade to Elite — €39.99/month</a>
-      <button onclick="closeUpgradeModal()" style="background:none;border:none;color:var(--ink-faint);font-size:13px;cursor:pointer;padding:8px;font-family:DM Sans,sans-serif;">Maybe later</button>
+      <button onclick="closeUpgradeModal()" style="background:none;border:none;color:var(--ink-faint);font-size:13px;cursor:pointer;padding:8px;font-family:DM Sans,sans-serif;">Close</button>
     </div>
   </div>
 </div>
@@ -599,7 +542,6 @@
     <a href="mailto:mroussis@icloud.com" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;">✉️ Contact</a>
     <a href="/privacy.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;">🔒 Privacy Policy</a>
     <a href="/terms.html" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;">📄 Terms of Service</a>
-    <a href="https://linkedin.com" target="_blank" style="color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;">💼 LinkedIn</a>
     <a href="https://playai.live" target="_blank" style="color:#a78bfa;text-decoration:none;font-size:13px;">🎮 PlayAI</a>
   </div>
   © 2026 <span>CentAI</span> — AI-powered finance for everyone. Not a licensed financial advisor.
@@ -611,47 +553,23 @@ window.addEventListener('load', function() {
   // ── Supabase config ──────────────────────────────────────────────
   const SUPABASE_URL = 'https://utcruwpakpwkwcpnyvwt.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_O9Xn_Qsc22wJ0XJfkw7hPg_7W5Ct7Pd';
-  const SITE_URL = 'https://superb-semolina-7a939e.netlify.app';
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { redirectTo: SITE_URL } });
-
-  // ── Stripe payment links ─────────────────────────────────────────
-  // Replace these with your real Stripe payment links once created
-  const STRIPE_PRO_LINK     = 'https://buy.stripe.com/fZu9AU3ml2xJdPM6ts7EQ02';
-  const STRIPE_BUSINESS_LINK = 'https://buy.stripe.com/3cIdRabSRgozdPM9FE7EQ03';
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   let currentTab = 'signup';
-  let selectedPlan = 'free';
   let chatHistory = [];
   let currentUser = null;
-
-  // ── Plan pill selection ──────────────────────────────────────────
-  function setPlan(el, plan) {
-    selectedPlan = plan;
-    document.querySelectorAll('.plan-pill').forEach(p => p.classList.remove('active'));
-    el.classList.add('active');
-    const btn = document.querySelector('.auth-submit');
-    if (plan === 'free') {
-      btn.textContent = 'Create free account →';
-    } else if (plan === 'pro') {
-      btn.textContent = 'Sign up & go Pro ($14.99/mo) →';
-    } else {
-      btn.textContent = 'Sign up & go Elite ($39.99/mo) →';
-    }
-  }
 
   function switchTab(el, tab) {
     currentTab = tab;
     document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
     el.classList.add('active');
     const nameField = document.getElementById('name-field');
-    const btn = document.querySelector('.auth-submit');
     if (tab === 'login') {
       nameField.style.display = 'none';
-      btn.textContent = 'Log in →';
     } else {
       nameField.style.display = '';
-      btn.textContent = selectedPlan === 'free' ? 'Create free account →' : 'Sign up & continue →';
     }
+    showLoading(false);
     showError('');
   }
 
@@ -665,7 +583,7 @@ window.addEventListener('load', function() {
     const btn = document.querySelector('.auth-submit');
     btn.disabled = loading;
     btn.style.opacity = loading ? '0.6' : '1';
-    if (loading) btn.textContent = 'Please wait…';
+    btn.textContent = loading ? 'Please wait…' : currentTab === 'login' ? 'Log in →' : 'Create free account →';
   }
 
   // ── Auth handler ─────────────────────────────────────────────────
@@ -683,18 +601,13 @@ window.addEventListener('load', function() {
 
       const { data, error } = await supabase.auth.signUp({
         email, password: pass,
-        options: { data: { full_name: name, plan: selectedPlan } }
+        options: { data: { full_name: name } }
       });
       if (error) { showError(error.message); showLoading(false); return; }
 
-      // After signup, redirect paid plans to Stripe
-      if (selectedPlan === 'pro') {
-        window.open(STRIPE_PRO_LINK, '_blank');
-      } else if (selectedPlan === 'business') {
-        window.open(STRIPE_BUSINESS_LINK, '_blank');
-      }
+      if (!data.session) { showError('Check your email to confirm your account, then log in.'); showLoading(false); return; }
 
-      currentUser = { email, name, plan: selectedPlan };
+      currentUser = { email, name, plan: 'free' };
       enterApp(currentUser);
 
     } else {
@@ -702,38 +615,18 @@ window.addEventListener('load', function() {
       if (error) { showError('Incorrect email or password.'); showLoading(false); return; }
 
       const meta = data.user?.user_metadata || {};
-      currentUser = { email, name: meta.full_name || email.split('@')[0], plan: meta.plan || 'free' };
+      currentUser = { email, name: meta.full_name || email.split('@')[0], plan: 'free' };
       enterApp(currentUser);
     }
     showLoading(false);
   }
 
   // ── App entry + memory load ──────────────────────────────────────
-  // ── Question limit tracking ──────────────────────────────────────
-  function getQuestionCount() {
-    const data = JSON.parse(localStorage.getItem('centai_usage') || '{}');
-    const month = new Date().toISOString().slice(0, 7);
-    return data[month] || 0;
-  }
-
-  function incrementQuestionCount() {
-    const data = JSON.parse(localStorage.getItem('centai_usage') || '{}');
-    const month = new Date().toISOString().slice(0, 7);
-    data[month] = (data[month] || 0) + 1;
-    localStorage.setItem('centai_usage', JSON.stringify(data));
-  }
-
-  function checkLimit() {
-    if (currentUser?.plan !== 'free') return true;
-    const count = getQuestionCount();
-    if (count >= 20) {
-      showUpgradeModal();
-      return false;
-    }
-    if (count === 15) {
-      addMsg('ai', '⚠️ You have used <strong>15 of your 20 free questions</strong> this month. <a href="https://buy.stripe.com/fZu9AU3ml2xJdPM6ts7EQ02" target="_blank" style="color:var(--green);font-weight:500;">Upgrade to Pro</a> for unlimited access.');
-    }
-    return true;
+  // ── Question limit ───────────────────────────────────────────────
+  // The server counts questions; this only shows what it reports.
+  function showQuestionsLeft(left) {
+    document.getElementById('user-display').textContent =
+      currentUser.name + (Number.isInteger(left) ? ` · ${left} question${left !== 1 ? 's' : ''} left this month` : '');
   }
 
   function showUpgradeModal() {
@@ -751,9 +644,7 @@ window.addEventListener('load', function() {
     document.getElementById('paywall-screen').style.display = 'none';
     const chat = document.getElementById('chat-screen');
     chat.style.display = 'flex';
-    const count = getQuestionCount();
-    const countDisplay = user.plan === 'free' ? ` · ${20 - count} questions left` : '';
-    document.getElementById('user-display').textContent = `${user.name} · ${user.plan}${countDisplay}`;
+    showQuestionsLeft();
     chatHistory = [];
 
     // Load previous conversation from Supabase
@@ -778,12 +669,12 @@ window.addEventListener('load', function() {
       }
     } catch(e) {}
 
-    addMsg('ai', `Welcome, ${user.name}! 👋 I'm CentAI, your personal finance advisor. You're on the <strong>${user.plan}</strong> plan.\n\nAsk me anything — budgets, investments, business finances — or upload a file and I'll analyze it.`);
+    addMsg('ai', `Welcome, ${user.name}! 👋 I'm CentAI, your AI finance assistant.\n\nAsk me about budgets, saving, investing basics or business finances, or upload a CSV file. I give general information, not regulated financial advice.`);
   }
 
   // ── Save conversation to Supabase ────────────────────────────────
   async function saveConversation() {
-    if (!currentUser) return;
+    if (!currentUser || currentUser.plan === 'guest') return;
     try {
       const { data } = await supabase.from('conversations').select('id').eq('user_email', currentUser.email).single();
       if (data?.id) {
@@ -806,6 +697,7 @@ window.addEventListener('load', function() {
   // ── Clear memory ─────────────────────────────────────────────────
   async function clearMemory() {
     if (!currentUser) return;
+    if (currentUser.plan === 'guest') { chatHistory = []; document.getElementById('messages').innerHTML = ''; return; }
     if (!confirm('Clear your conversation history? This cannot be undone.')) return;
     await supabase.from('conversations').delete().eq('user_email', currentUser.email);
     chatHistory = [];
@@ -814,11 +706,41 @@ window.addEventListener('load', function() {
   }
 
   // ── Chat helpers ─────────────────────────────────────────────────
+  // Answers, names and files are untrusted text: escape first, then format.
+  function formatText(text) {
+    const inline = t => t
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])\*([^*\s](?:[^*]*[^*\s])?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+    const lines = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').split('\n');
+    let html = '', list = '';
+    const close = () => { if (list) { html += `</${list}>`; list = ''; } };
+    for (const line of lines) {
+      const bullet = /^\s*[-*•]\s+(.*)/.exec(line);
+      const number = /^\s*(\d+)[.)]\s+(.*)/.exec(line);
+      const heading = /^\s*#{1,6}\s+(.*)/.exec(line);
+      if (bullet) {
+        if (list !== 'ul') { close(); html += '<ul>'; list = 'ul'; }
+        html += `<li>${inline(bullet[1])}</li>`;
+      } else if (number) {
+        if (list !== 'ol') { close(); html += `<ol start="${number[1]}">`; list = 'ol'; }
+        html += `<li>${inline(number[2])}</li>`;
+      } else {
+        close();
+        if (heading) html += `<div class="md-h">${inline(heading[1])}</div>`;
+        else if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) html += '<br>';
+        else html += line.trim() ? `<div>${inline(line)}</div>` : '<div class="md-gap"></div>';
+      }
+    }
+    close();
+    return html;
+  }
+
   function addMsg(role, text) {
     const isUser = role === 'user';
     const div = document.createElement('div');
     div.className = 'msg' + (isUser ? ' user' : '');
-    div.innerHTML = `<div class="av ${isUser?'user':'ai'}">${isUser?'👤':'¢'}</div><div class="bubble">${text.replace(/\n/g,'<br>')}</div>`;
+    div.innerHTML = `<div class="av ${isUser?'user':'ai'}">${isUser?'👤':'¢'}</div><div class="bubble">${formatText(text)}</div>`;
     document.getElementById('messages').appendChild(div);
     document.getElementById('messages').scrollTop = 99999;
   }
@@ -881,12 +803,9 @@ window.addEventListener('load', function() {
       'earnings', 'results', 'report', 'announcement'
     ];
     const lower = text.toLowerCase();
-    return liveKeywords.some(kw => lower.includes(kw));
+    return liveKeywords.some(kw => new RegExp(`(^|[^a-z0-9])${kw.replace('&', '\\&')}s?([^a-z0-9]|$)`).test(lower));
   }
 
-  const SYSTEM = `You are CentAI, a friendly and expert personal finance advisor. You help with personal budgeting, investing, business financials, and data analysis. You have access to web search for real-time market data, stock prices, and financial news. Be concise, practical, and specific. Use numbers and examples. Format responses clearly. Avoid jargon unless asked. If the user pastes or uploads financial data, analyze it thoroughly and give actionable insights.
-
-IMPORTANT: Always detect the language the user is writing in and respond in that same language. If they write in Spanish, respond in Spanish. If they write in Greek, respond in Greek. If they write in French, respond in French. Always match the user's language automatically.`;
 
   // ── File upload handler ───────────────────────────────────────────
   function handleFile(input) {
@@ -922,7 +841,7 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
     if (!text && !selectedRating) { alert('Please add a rating or message.'); return; }
     const btn = document.getElementById('fb-submit-btn');
     btn.textContent = 'Sending...'; btn.disabled = true;
-    const user = currentUser?.email || 'anonymous';
+    const user = currentUser?.plan === 'guest' ? 'anonymous' : currentUser?.email || 'anonymous';
     const plan = currentUser?.plan || 'unknown';
     const feedback = { rating: selectedRating, message: text, user, plan, date: new Date().toISOString() };
     try {
@@ -933,64 +852,74 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
     setTimeout(closeFeedback, 2500);
   }
 
+  const CHAT_ERRORS = {
+    paused: 'CentAI is taking a short break and can\'t answer right now. Your question was not counted. Please try again later.',
+    signin: 'Please log out and log in again to keep chatting.',
+    busy: 'That was a lot of questions in a short time. Please try again in an hour.',
+    toolong: 'That is too long for me. Please send a shorter question or a smaller file.',
+    unavailable: 'Something went wrong and I couldn\'t answer. Your question was not counted. Please try again.'
+  };
+
   // ── Send message with web search ──────────────────────────────────
   async function sendMessage(text, displayText) {
     const input = document.getElementById('msg-input');
     const userText = text || input.value.trim();
     if (!userText) return;
-    if (currentUser?.plan === 'guest') {
-      if (!checkGuestLimit()) return;
-      guestQuestions++;
-      const remaining = MAX_GUEST - guestQuestions;
-      document.getElementById('user-display').innerHTML = `<span style="color:var(--green);">Guest</span> · ${remaining} free question${remaining!==1?'s':''} left`;
-    } else {
-      if (!checkLimit()) return;
-    }
+    const isGuest = currentUser?.plan === 'guest';
+    if (isGuest && !checkGuestLimit()) return;
     input.value = ''; input.style.height = 'auto';
     document.getElementById('send-btn').disabled = true;
     addMsg('user', displayText || userText);
     chatHistory.push({ role: 'user', content: userText });
-    incrementQuestionCount();
-    // Update counter display
-    if (currentUser?.plan === 'free') {
-      const remaining = 20 - getQuestionCount();
-      document.getElementById('user-display').textContent = `${currentUser.name} · free · ${remaining} questions left`;
-    }
     showTyping(userText);
+    const removeTyping = () => {
+      const el = document.getElementById('typing');
+      if (el) { clearInterval(el.dataset.interval); el.remove(); }
+    };
     try {
+      const { data: auth } = isGuest ? { data: null } : await supabase.auth.getSession();
+      const token = auth?.session?.access_token;
+      if (!isGuest && !token) {
+        removeTyping();
+        chatHistory.pop();
+        addMsg('ai', CHAT_ERRORS.signin);
+        document.getElementById('send-btn').disabled = false;
+        return;
+      }
       const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5',
-          max_tokens: 1500,
-          system: SYSTEM,
-          tools: needsWebSearch(userText) ? [{ type: 'web_search_20250305', name: 'web_search' }] : [],
           messages: chatHistory.map(m => ({
             role: m.role,
             content: Array.isArray(m.content)
-              ? m.content.filter(b => b.type === 'text').map(b => b.text).join('') || 'ok'
-              : (typeof m.content === 'string' ? m.content : 'ok')
+              ? m.content.filter(b => b.type === 'text').map(b => b.text).join('')
+              : m.content
           }))
         })
       });
       const data = await res.json();
-      console.log('API response:', JSON.stringify(data).substring(0, 500));
-      if (data.error) {
-        document.getElementById('typing')?.remove();
-        addMsg('ai', 'Error: ' + (data.error.message || JSON.stringify(data.error)));
-        document.getElementById('send-btn').disabled = false;
-        return;
+      removeTyping();
+      if (!res.ok || !data.text) {
+        chatHistory.pop(); // not answered, so don't send it again with the next question
+        if (data.error === 'limit' && isGuest) showGuestUpgradeModal();
+        else if (data.error === 'limit') { showQuestionsLeft(0); showUpgradeModal(); }
+        else addMsg('ai', CHAT_ERRORS[data.error] || CHAT_ERRORS.unavailable);
+      } else {
+        chatHistory.push({ role: 'assistant', content: data.text });
+        addMsg('ai', data.text);
+        if (isGuest) {
+          guestQuestions++;
+          const remaining = MAX_GUEST - guestQuestions;
+          document.getElementById('user-display').textContent = `Guest · ${remaining} free question${remaining !== 1 ? 's' : ''} left`;
+        } else {
+          showQuestionsLeft(data.left);
+          saveConversation();
+        }
       }
-      const reply = data.content?.filter(b => b.type === 'text').map(b => b.text).join('') || 'Sorry, something went wrong.';
-      const typingEl = document.getElementById('typing');
-      if (typingEl) { clearInterval(typingEl.dataset.interval); typingEl.remove(); }
-      chatHistory.push({ role: 'assistant', content: data.content || reply });
-      addMsg('ai', reply);
-      saveConversation();
     } catch {
-      const typingEl2 = document.getElementById('typing');
-      if (typingEl2) { clearInterval(typingEl2.dataset.interval); typingEl2.remove(); }
+      removeTyping();
+      chatHistory.pop();
       addMsg('ai', 'Connection error. Please try again.');
     }
     document.getElementById('send-btn').disabled = false;
@@ -1008,7 +937,7 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
     if (data?.session?.user) {
       const u = data.session.user;
       const meta = u.user_metadata || {};
-      currentUser = { email: u.email, name: meta.full_name || u.email.split('@')[0], plan: meta.plan || 'free' };
+      currentUser = { email: u.email, name: meta.full_name || u.email.split('@')[0], plan: 'free' };
       enterApp(currentUser);
     }
   });
@@ -1018,6 +947,7 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
   function acceptCookies() {
     localStorage.setItem('cookieConsent', 'accepted');
     document.getElementById('cookie-banner').style.display = 'none';
+    loadAnalytics();
   }
   function declineCookies() {
     localStorage.setItem('cookieConsent', 'declined');
@@ -1038,13 +968,14 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
   const MAX_GUEST = 2;
 
   function tryWithoutSignup() {
+    if (currentUser) return; // already in the chat
+    if (guestQuestions >= MAX_GUEST) { showGuestUpgradeModal(); return; }
     document.getElementById('paywall-screen').style.display = 'none';
     const chat = document.getElementById('chat-screen');
     chat.style.display = 'flex';
-    document.getElementById('user-display').innerHTML = `<span style="color:var(--green);">Guest</span> · ${MAX_GUEST} free questions`;
+    document.getElementById('user-display').textContent = `Guest · ${MAX_GUEST - guestQuestions} free questions`;
     currentUser = { email: 'guest', name: 'Guest', plan: 'guest' };
-    guestQuestions = 0;
-    addMsg('ai', `Hi! 👋 I'm CentAI, your AI finance advisor. You can ask me <strong>${MAX_GUEST} free questions</strong> without signing up. Ask me anything about budgets, investing or business finances!`);
+    addMsg('ai', `Hi! 👋 I'm CentAI, your AI finance assistant. You can ask me **${MAX_GUEST} free questions** without signing up. Ask me anything about budgets, investing or business finances!`);
   }
 
   function checkGuestLimit() {
@@ -1060,8 +991,9 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
     // Show signup prompt instead of upgrade modal
     document.getElementById('chat-screen').style.display = 'none';
     document.getElementById('paywall-screen').style.display = 'block';
-    document.getElementById('paywall-screen').insertAdjacentHTML('afterbegin', 
-      '<div style="background:var(--green);color:#fff;padding:14px;border-radius:10px;margin-bottom:20px;font-size:14px;text-align:center;">🎉 You loved it! Create a free account for 20 questions/month</div>'
+    currentUser = null;
+    if (!document.getElementById('guest-done')) document.getElementById('paywall-screen').insertAdjacentHTML('afterbegin', 
+      '<div id="guest-done" style="background:var(--green);color:#fff;padding:14px;border-radius:10px;margin-bottom:20px;font-size:14px;text-align:center;">That was your last free question as a guest. Create a free account for 20 questions/month</div>'
     );
   }
   window.tryWithoutSignup = tryWithoutSignup;
@@ -1075,7 +1007,6 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
   // Also try immediately
   var authBtn = document.getElementById('auth-submit-btn');
   if (authBtn) authBtn.addEventListener('click', handleAuth);
-  window.setPlan = setPlan;
   window.switchTab = switchTab;
   window.logout = logout;
   window.clearMemory = clearMemory;
@@ -1086,17 +1017,6 @@ IMPORTANT: Always detect the language the user is writing in and respond in that
   window.closeFeedback = closeFeedback;
   window.setRating = setRating;
   window.submitFeedback = submitFeedback;
-  // selectPlan function - scroll to app section and select plan
-  function selectPlan(plan) {
-    document.getElementById('app-section').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => {
-      document.querySelectorAll('.plan-pill').forEach(p => {
-        if (p.textContent.toLowerCase().includes(plan)) { setPlan(p, plan); }
-      });
-    }, 400);
-  }
-  window.selectPlan = selectPlan;
-
   // ── Install banner ───────────────────────────────────────────────
   function showInstallBanner() {
     const banner = document.getElementById('install-banner');
